@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User workspace preferences for Proton antigravity including voice settings and service checklists.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "protonChecklistDone": { "type": "boolean", "description": "Client checklist marker for external Proton account setup." },
+        "colabReady": { "type": "boolean", "description": "Client checklist marker for Google Colab setup." },
+        "voicePitch": { "type": "number", "description": "TextToSpeech pitch multiplier (0.5 to 2.0)." },
+        "voiceRate": { "type": "number", "description": "TextToSpeech speed multiplier (0.5 to 2.0)." },
+        "voicePreset": { "type": "string", "enum": ["NORMAL", "DEEP", "FAST", "CALM", "ROBOT"], "description": "Selected voice modulation preset." },
+        "lockScreenReady": { "type": "boolean", "description": "Whether lock-screen voice status notifications are enabled." },
+        "autoSpeak": { "type": "boolean", "description": "Whether live AI replies are spoken automatically." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "protonChecklistDone", "colabReady", "voicePitch", "voiceRate", "voicePreset", "lockScreenReady", "autoSpeak", "createdAt", "updatedAt"]
+    },
+    "CodeSnippet": {
+      "title": "CodeSnippet",
+      "description": "Saved AI-generated code snippets, server configs, virtual router configs, and Colab scripts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Short title for the snippet or config." },
+        "language": { "type": "string", "description": "Programming language or config format." },
+        "kind": { "type": "string", "enum": ["CODE", "SERVER", "ROUTER", "COLAB"], "description": "Artifact category." },
+        "prompt": { "type": "string", "description": "Original prompt used to generate the snippet." },
+        "code": { "type": "string", "description": "Generated code or configuration content." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "language", "kind", "prompt", "code", "createdAt", "updatedAt"]
+    },
+    "CustomServiceSetting": {
+      "title": "CustomServiceSetting",
+      "description": "User-managed entries under Server, Router and Other Settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Setting or service label." },
+        "category": { "type": "string", "enum": ["SERVICE", "ACTIVITY", "SERVER", "ROUTER", "CERT", "OTHER"], "description": "Management category." },
+        "endpointOrValue": { "type": "string", "description": "URL, host, port, path, or configuration value." },
+        "notes": { "type": "string", "description": "Additional user notes." },
+        "enabled": { "type": "boolean", "description": "Whether this item is marked active by the user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "category", "endpointOrValue", "notes", "enabled", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Per-user workspace profile and voice/lock-screen preferences."
+    },
+    "/users/{userId}/snippets/{snippetId}": {
+      "schema": { "$ref": "CodeSnippet" },
+      "description": "Per-user saved code snippets, server configs, router templates, and Colab scripts."
+    },
+    "/users/{userId}/services/{serviceId}": {
+      "schema": { "$ref": "CustomServiceSetting" },
+      "description": "Per-user custom services, activities, server, router, and certificate entries."
+    }
+  }
+}

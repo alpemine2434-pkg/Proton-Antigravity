@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Proton antigravity</string>
+    <string name="app_tagline">Çok dilli yapay zeka ajanı, canlı ses-görü ve sunucu merkezi</string>
+    <string name="nav_agent">Ajan</string>
+    <string name="nav_live">Canlı</string>
+    <string name="nav_infra">Altyapı</string>
+    <string name="nav_archive">Arşiv</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="sign_in_google">Google ile Giriş Yap</string>
+    <string name="sign_out">Çıkış Yap</string>
+    <string name="auth_subtitle">Google Colab, bulut kod arşivi ve yapay zeka araçlarına erişmek için Google hesabınızla oturum açın.</string>
+    <string name="auth_disclaimer">Bağımsız istemci uygulamasıdır; Proton AG veya Google ile resmi bağlantısı yoktur.</string>
+    <string name="copy_success">Panoya kopyalandı</string>
+    <string name="saved_success">Buluta kaydedildi</string>
+    <string name="deleted_success">Kayıt silindi</string>
+    <string name="export_success">Dosya dışa aktarıldı</string>
+    <string name="import_success">Dosya içe aktarıldı</string>
+</resources>
